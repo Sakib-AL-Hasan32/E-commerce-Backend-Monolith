@@ -12,7 +12,7 @@
         <div class="container topbar__inner">
             <ul class="topbar__links">
                 <li><a href="#">About Us</a></li>
-                <li><a href="#">My Account</a></li>
+                <li><a th:href="@{/login}">My Account</a></li>
                 <li><a href="#">Wishlist</a></li>
             </ul>
             <p class="topbar__note">
@@ -59,13 +59,33 @@
                 </form>
 
                 <div class="header-actions">
-                    <a href="#" class="header-action">
-                        <span class="header-action__icon"><svg class="icon"><use href="#icon-user"></use></svg></span>
-                        <span class="header-action__label">
-                            <small>Sign in</small>
-                            Account
-                        </span>
-                    </a>
+                    <!-- Account: links to Login when signed out; auth.js turns it into a menu when signed in -->
+                    <div class="account" data-account>
+                        <a th:href="@{/login}" class="header-action" data-account-link>
+                            <span class="header-action__icon" data-account-avatar>
+                                <svg class="icon"><use href="#icon-user"></use></svg>
+                            </span>
+                            <span class="header-action__label">
+                                <small data-account-greeting>Sign in</small>
+                                <span data-account-name>Account</span>
+                            </span>
+                        </a>
+                        <div class="account-menu" data-account-menu hidden>
+                            <p class="account-menu__head">
+                                Signed in as
+                                <strong data-account-user></strong>
+                            </p>
+                            <a href="#" class="account-menu__item">
+                                <svg class="icon icon--sm"><use href="#icon-box"></use></svg> My Orders
+                            </a>
+                            <a href="#" class="account-menu__item">
+                                <svg class="icon icon--sm"><use href="#icon-cart"></use></svg> My Cart
+                            </a>
+                            <button type="button" class="account-menu__item account-menu__item--danger" data-logout>
+                                <svg class="icon icon--sm"><use href="#icon-logout"></use></svg> Logout
+                            </button>
+                        </div>
+                    </div>
                     <a href="#" class="header-action" aria-label="Wishlist">
                         <span class="header-action__icon">
                             <svg class="icon"><use href="#icon-heart"></use></svg>
@@ -101,7 +121,7 @@
                 </div>
 
                 <ul class="main-nav__links">
-                    <li><a th:href="@{/}" class="is-active">Home</a></li>
+                    <li><a th:href="@{/}" th:classappend="${activeNav == 'home'} ? 'is-active'">Home</a></li>
                     <li><a href="#">Shop</a></li>
                     <li><a href="#">Electronics</a></li>
                     <li><a href="#">Fashion</a></li>

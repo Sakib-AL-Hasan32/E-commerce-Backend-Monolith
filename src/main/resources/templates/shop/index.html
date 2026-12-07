@@ -521,14 +521,6 @@
 
 <footer th:replace="~{common/footer :: footer}"></footer>
 
-<!-- Floating helpers -->
-<button class="to-top" type="button" aria-label="Back to top" data-to-top>
-    <svg class="to-top__ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"></circle></svg>
-    <svg class="icon icon--sm"><use href="#icon-arrow-up"></use></svg>
-</button>
-<div class="toast" role="status" aria-live="polite" data-toast>
-    <span class="toast__icon"><svg class="icon icon--sm"><use href="#icon-check"></use></svg></span>
-    <span data-toast-text></span>
-</div>
+<th:block th:replace="~{common/helpers :: helpers}"></th:block>
 </body>
 </html>

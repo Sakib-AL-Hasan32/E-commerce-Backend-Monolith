@@ -13,6 +13,8 @@ public final class PublicEndpoints {
             "/swagger-ui/**",
             "/swagger-ui.html",
             "/",
+            "/login",
+            "/register",
             "/css/**",
             "/js/**",
             "/images/**"

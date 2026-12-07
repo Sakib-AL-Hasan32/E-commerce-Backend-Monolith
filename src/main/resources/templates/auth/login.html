@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/head :: head(${mode == 'register'} ? 'Create Account' : 'Sign In')}"></head>
+<body>
+<svg th:replace="~{common/icons :: sprite}"></svg>
+<header th:replace="~{common/header :: header}"></header>
+
+<!--
+    Login / Register page.
+    One page with two tabs. The forms call the existing auth API
+    (/api/v1/auth/login and /api/v1/auth/register) from auth.js.
+-->
+<main>
+    <section class="section auth-section">
+        <div class="container">
+            <div class="auth" data-auth-page th:attr="data-mode=${mode}" data-mode="login">
+
+                <!-- Left: welcome panel with photo -->
+                <aside class="auth__visual" aria-hidden="true">
+                    <img class="auth__photo"
+                         src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80"
+                         alt="">
+                    <span class="auth__blob auth__blob--one"></span>
+                    <span class="auth__blob auth__blob--two"></span>
+
+                    <div class="auth__visual-content">
+                        <span class="chip chip--yellow">Members get more</span>
+                        <h2>Shop smarter with your <span class="highlight">E-Shop</span> account</h2>
+                        <ul class="auth__perks">
+                            <li style="--i:0">
+                                <span><svg class="icon icon--sm"><use href="#icon-truck"></use></svg></span>
+                                Fast delivery all over Bangladesh
+                            </li>
+                            <li style="--i:1">
+                                <span><svg class="icon icon--sm"><use href="#icon-box"></use></svg></span>
+                                Track every order in one place
+                            </li>
+                            <li style="--i:2">
+                                <span><svg class="icon icon--sm"><use href="#icon-shield"></use></svg></span>
+                                Safe and secure checkout
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Small floating cards -->
+                    <div class="float-card float-card--order">
+                        <span class="float-card__icon"><svg class="icon icon--sm"><use href="#icon-check"></use></svg></span>
+                        <span>
+                            <strong>Order placed</strong>
+                            <small>Arriving in 2 days</small>
+                        </span>
+                    </div>
+                    <div class="float-card float-card--deal">
+                        <span class="float-card__icon float-card__icon--hot"><svg class="icon icon--sm"><use href="#icon-fire"></use></svg></span>
+                        <span>
+                            <strong>-20% today</strong>
+                            <small>Members only</small>
+                        </span>
+                    </div>
+                </aside>
+
+                <!-- Right: forms -->
+                <div class="auth__panel">
+
+                    <div class="auth-tabs" role="tablist" aria-label="Sign in or create account">
+                        <span class="auth-tabs__indicator" aria-hidden="true"></span>
+                        <button class="auth-tabs__btn" type="button" role="tab" id="tab-login"
+                                aria-controls="form-login" data-auth-tab="login">Sign In</button>
+                        <button class="auth-tabs__btn" type="button" role="tab" id="tab-register"
+                                aria-controls="form-register" data-auth-tab="register">Create Account</button>
+                    </div>
+
+                    <div class="auth-alert" role="alert" data-auth-alert hidden>
+                        <span class="auth-alert__icon"><svg class="icon icon--sm"><use href="#icon-alert"></use></svg></span>
+                        <p data-auth-alert-text></p>
+                    </div>
+
+                    <div class="auth-forms" data-auth-forms>
+
+                        <!-- Sign in -->
+                        <form class="auth-form" id="form-login" role="tabpanel" aria-labelledby="tab-login"
+                              th:classappend="${mode != 'register'} ? 'is-active'"
+                              data-auth-form="login" novalidate>
+                            <div class="auth-form__head" style="--i:0">
+                                <h1>Welcome back</h1>
+                                <p>Sign in to see your cart, orders and offers.</p>
+                            </div>
+
+                            <div class="field" style="--i:1">
+                                <svg class="icon icon--sm field__icon"><use href="#icon-user"></use></svg>
+                                <input class="field__input" id="login-username" name="username" type="text"
+                                       autocomplete="username" placeholder=" " required>
+                                <label class="field__label" for="login-username">Username</label>
+                                <small class="field__error" data-error-for="username"></small>
+                            </div>
+
+                            <div class="field" style="--i:2">
+                                <svg class="icon icon--sm field__icon"><use href="#icon-lock"></use></svg>
+                                <input class="field__input" id="login-password" name="password" type="password"
+                                       autocomplete="current-password" placeholder=" " required>
+                                <label class="field__label" for="login-password">Password</label>
+                                <button class="field__toggle" type="button" aria-label="Show password" data-toggle-password>
+                                    <svg class="icon icon--sm"><use href="#icon-eye"></use></svg>
+                                </button>
+                                <small class="field__error" data-error-for="password"></small>
+                            </div>
+
+                            <button class="btn btn--primary btn--shine btn--block auth-submit" type="submit" style="--i:3">
+                                <span class="auth-submit__text">Sign In</span>
+                                <svg class="icon icon--sm auth-submit__arrow"><use href="#icon-arrow-right"></use></svg>
+                                <span class="spinner" aria-hidden="true"></span>
+                                <svg class="icon icon--sm auth-submit__check" aria-hidden="true"><use href="#icon-check"></use></svg>
+                            </button>
+
+                            <p class="auth-switch" style="--i:4">
+                                New to E-Shop?
+                                <button type="button" data-auth-tab="register">Create an account</button>
+                            </p>
+                        </form>
+
+                        <!-- Create account -->
+                        <form class="auth-form" id="form-register" role="tabpanel" aria-labelledby="tab-register"
+                              th:classappend="${mode == 'register'} ? 'is-active'"
+                              data-auth-form="register" novalidate>
+                            <div class="auth-form__head" style="--i:0">
+                                <h1>Create your account</h1>
+                                <p>It only takes a minute. Let's get you started.</p>
+                            </div>
+
+                            <div class="field-row">
+                                <div class="field" style="--i:1">
+                                    <input class="field__input field__input--plain" id="reg-first" name="firstName"
+                                           type="text" autocomplete="given-name" placeholder=" " required>
+                                    <label class="field__label" for="reg-first">First name</label>
+                                    <small class="field__error" data-error-for="firstName"></small>
+                                </div>
+                                <div class="field" style="--i:1">
+                                    <input class="field__input field__input--plain" id="reg-last" name="lastName"
+                                           type="text" autocomplete="family-name" placeholder=" " required>
+                                    <label class="field__label" for="reg-last">Last name</label>
+                                    <small class="field__error" data-error-for="lastName"></small>
+                                </div>
+                            </div>
+
+                            <div class="field" style="--i:2">
+                                <svg class="icon icon--sm field__icon"><use href="#icon-user"></use></svg>
+                                <input class="field__input" id="reg-username" name="username" type="text"
+                                       autocomplete="username" placeholder=" " required>
+                                <label class="field__label" for="reg-username">Username</label>
+                                <small class="field__error" data-error-for="username"></small>
+                            </div>
+
+                            <div class="field" style="--i:3">
+                                <svg class="icon icon--sm field__icon"><use href="#icon-mail"></use></svg>
+                                <input class="field__input" id="reg-email" name="email" type="email"
+                                       autocomplete="email" placeholder=" " required>
+                                <label class="field__label" for="reg-email">Email address</label>
+                                <small class="field__error" data-error-for="email"></small>
+                            </div>
+
+                            <div class="field" style="--i:4">
+                                <svg class="icon icon--sm field__icon"><use href="#icon-lock"></use></svg>
+                                <input class="field__input" id="reg-password" name="password" type="password"
+                                       autocomplete="new-password" placeholder=" " required data-strength-input>
+                                <label class="field__label" for="reg-password">Password</label>
+                                <button class="field__toggle" type="button" aria-label="Show password" data-toggle-password>
+                                    <svg class="icon icon--sm"><use href="#icon-eye"></use></svg>
+                                </button>
+                                <small class="field__error" data-error-for="password"></small>
+                            </div>
+
+                            <div class="strength" data-strength data-level="0" style="--i:4">
+                                <span class="strength__bar"><span></span><span></span><span></span><span></span></span>
+                                <small class="strength__text" data-strength-text>Use 8+ characters with letters and numbers</small>
+                            </div>
+
+                            <div class="field" style="--i:5">
+                                <svg class="icon icon--sm field__icon"><use href="#icon-lock"></use></svg>
+                                <input class="field__input" id="reg-confirm" name="confirmPassword" type="password"
+                                       autocomplete="new-password" placeholder=" " required>
+                                <label class="field__label" for="reg-confirm">Confirm password</label>
+                                <small class="field__error" data-error-for="confirmPassword"></small>
+                            </div>
+
+                            <button class="btn btn--primary btn--shine btn--block auth-submit" type="submit" style="--i:6">
+                                <span class="auth-submit__text">Create Account</span>
+                                <svg class="icon icon--sm auth-submit__arrow"><use href="#icon-arrow-right"></use></svg>
+                                <span class="spinner" aria-hidden="true"></span>
+                                <svg class="icon icon--sm auth-submit__check" aria-hidden="true"><use href="#icon-check"></use></svg>
+                            </button>
+
+                            <p class="auth-switch" style="--i:7">
+                                Already have an account?
+                                <button type="button" data-auth-tab="login">Sign in</button>
+                            </p>
+                        </form>
+
+                        <!-- Shown instead of the forms when the visitor is already signed in -->
+                        <div class="auth-form auth-signed" data-auth-signed>
+                            <span class="auth-signed__avatar" data-auth-signed-avatar>U</span>
+                            <h1>You're signed in</h1>
+                            <p>Welcome back, <strong data-auth-signed-name></strong>. What would you like to do?</p>
+                            <div class="auth-signed__actions">
+                                <a th:href="@{/}" href="/" class="btn btn--primary btn--shine">
+                                    Continue Shopping
+                                    <svg class="icon icon--sm"><use href="#icon-arrow-right"></use></svg>
+                                </a>
+                                <button type="button" class="btn btn--ghost" data-logout>
+                                    <svg class="icon icon--sm"><use href="#icon-logout"></use></svg>
+                                    Logout
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{common/footer :: footer}"></footer>
+<th:block th:replace="~{common/helpers :: helpers}"></th:block>
+</body>
+</html>

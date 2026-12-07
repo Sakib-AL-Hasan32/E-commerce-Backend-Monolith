@@ -8,6 +8,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title th:text="${title} + ' | E-Shop'">E-Shop</title>
+    <!-- App base path, so scripts can build page and API links -->
+    <meta name="app-base" th:content="@{/}" content="/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
@@ -15,5 +17,6 @@
     <!-- Marks that JavaScript is on, so scroll animations can start hidden without a flash -->
     <script>document.documentElement.classList.add("js");</script>
     <script th:src="@{/js/main.js}" defer></script>
+    <script th:src="@{/js/auth.js}" defer></script>
 </head>
 </html>
