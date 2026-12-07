@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+    Department (category) list. Used in the nav dropdown and in the home page sidebar.
+    Usage: <ul th:replace="~{common/departments :: list}"></ul>
+    (Demo list for now. Later it will come from the category API.)
+-->
+<ul th:fragment="list" class="dept-list">
+    <li><a href="#"><svg class="icon icon--sm"><use href="#icon-mobile"></use></svg> Mobiles &amp; Tablets
+        <svg class="icon icon--xs dept-list__arrow"><use href="#icon-chevron-right"></use></svg></a></li>
+    <li><a href="#"><svg class="icon icon--sm"><use href="#icon-laptop"></use></svg> Computers &amp; Laptops
+        <svg class="icon icon--xs dept-list__arrow"><use href="#icon-chevron-right"></use></svg></a></li>
+    <li><a href="#"><svg class="icon icon--sm"><use href="#icon-device"></use></svg> Electronics
+        <svg class="icon icon--xs dept-list__arrow"><use href="#icon-chevron-right"></use></svg></a></li>
+    <li><a href="#"><svg class="icon icon--sm"><use href="#icon-shirt"></use></svg> Fashion
+        <svg class="icon icon--xs dept-list__arrow"><use href="#icon-chevron-right"></use></svg></a></li>
+    <li><a href="#"><svg class="icon icon--sm"><use href="#icon-sofa"></use></svg> Home &amp; Living
+        <svg class="icon icon--xs dept-list__arrow"><use href="#icon-chevron-right"></use></svg></a></li>
+    <li><a href="#"><svg class="icon icon--sm"><use href="#icon-sparkle"></use></svg> Beauty &amp; Health
+        <svg class="icon icon--xs dept-list__arrow"><use href="#icon-chevron-right"></use></svg></a></li>
+    <li><a href="#"><svg class="icon icon--sm"><use href="#icon-ball"></use></svg> Sports &amp; Outdoors
+        <svg class="icon icon--xs dept-list__arrow"><use href="#icon-chevron-right"></use></svg></a></li>
+    <li><a href="#"><svg class="icon icon--sm"><use href="#icon-book"></use></svg> Books &amp; Stationery
+        <svg class="icon icon--xs dept-list__arrow"><use href="#icon-chevron-right"></use></svg></a></li>
+    <li><a href="#"><svg class="icon icon--sm"><use href="#icon-fire"></use></svg> Today's Deals
+        <span class="pill-badge pill-badge--hot">Hot</span></a></li>
+    <li><a href="#"><svg class="icon icon--sm"><use href="#icon-gift"></use></svg> New Arrivals
+        <span class="pill-badge pill-badge--new">New</span></a></li>
+</ul>
+</body>
+</html>

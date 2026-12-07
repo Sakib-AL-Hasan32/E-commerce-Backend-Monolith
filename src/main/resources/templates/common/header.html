@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+    Site header: top bar, sticky logo/search/actions bar, and main navigation.
+    Usage: <header th:replace="~{common/header :: header}"></header>
+-->
+<header th:fragment="header" class="site-header">
+
+    <!-- Top bar -->
+    <div class="topbar">
+        <div class="container topbar__inner">
+            <ul class="topbar__links">
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">My Account</a></li>
+                <li><a href="#">Wishlist</a></li>
+            </ul>
+            <p class="topbar__note">
+                <svg class="icon icon--sm"><use href="#icon-truck"></use></svg>
+                Free delivery on orders over <strong>৳2,000</strong>
+            </p>
+            <ul class="topbar__links">
+                <li><a href="#">Track Order</a></li>
+                <li><a href="#">Help Center</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Sticky part -->
+    <div class="header-sticky" data-sticky-header>
+        <div class="header-main">
+            <div class="container header-main__inner">
+                <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+                        aria-controls="main-nav">
+                    <svg class="icon"><use href="#icon-menu"></use></svg>
+                </button>
+
+                <a th:href="@{/}" class="logo">
+                    <span class="logo__mark">E</span>
+                    <span class="logo__text">E-Shop<span class="logo__dot">.</span></span>
+                </a>
+
+                <form class="search" action="#" method="get" role="search">
+                    <select class="search__category" name="category" aria-label="Category">
+                        <option value="">All</option>
+                        <option>Electronics</option>
+                        <option>Fashion</option>
+                        <option>Home &amp; Living</option>
+                        <option>Beauty</option>
+                        <option>Sports</option>
+                        <option>Books</option>
+                    </select>
+                    <input class="search__input" type="search" name="q" placeholder="Search for products, brands and more..."
+                           aria-label="Search products">
+                    <button class="search__btn" type="submit">
+                        <svg class="icon icon--sm"><use href="#icon-search"></use></svg>
+                        <span>Search</span>
+                    </button>
+                </form>
+
+                <div class="header-actions">
+                    <a href="#" class="header-action">
+                        <span class="header-action__icon"><svg class="icon"><use href="#icon-user"></use></svg></span>
+                        <span class="header-action__label">
+                            <small>Sign in</small>
+                            Account
+                        </span>
+                    </a>
+                    <a href="#" class="header-action" aria-label="Wishlist">
+                        <span class="header-action__icon">
+                            <svg class="icon"><use href="#icon-heart"></use></svg>
+                            <span class="badge-count" data-wish-count>0</span>
+                        </span>
+                    </a>
+                    <a href="#" class="header-action" aria-label="Cart" data-cart-target>
+                        <span class="header-action__icon">
+                            <svg class="icon"><use href="#icon-cart"></use></svg>
+                            <span class="badge-count" data-cart-count>0</span>
+                        </span>
+                        <span class="header-action__label">
+                            <small>Total</small>
+                            <span data-cart-total>৳0</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main navigation -->
+        <nav class="main-nav" id="main-nav" aria-label="Main">
+            <div class="container main-nav__inner">
+                <div class="dept-menu" data-dept-menu>
+                    <button class="dept-menu__btn" type="button" aria-expanded="false">
+                        <svg class="icon icon--sm"><use href="#icon-grid"></use></svg>
+                        All Departments
+                        <svg class="icon icon--sm dept-menu__chevron"><use href="#icon-chevron-down"></use></svg>
+                    </button>
+                    <div class="dept-menu__panel">
+                        <ul th:replace="~{common/departments :: list}"></ul>
+                    </div>
+                </div>
+
+                <ul class="main-nav__links">
+                    <li><a th:href="@{/}" class="is-active">Home</a></li>
+                    <li><a href="#">Shop</a></li>
+                    <li><a href="#">Electronics</a></li>
+                    <li><a href="#">Fashion</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+
+                <a href="#" class="super-deal">
+                    <span class="super-deal__icon"><svg class="icon icon--sm"><use href="#icon-fire"></use></svg></span>
+                    <span>
+                        <small>Only this weekend</small>
+                        Super Discount
+                    </span>
+                </a>
+            </div>
+        </nav>
+    </div>
+</header>
+</body>
+</html>

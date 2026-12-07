@@ -11,6 +11,10 @@ public final class PublicEndpoints {
             ApiEndpoints.Auth.BASE + ApiEndpoints.Auth.REFRESH,
             "/v3/api-docs/**",
             "/swagger-ui/**",
-            "/swagger-ui.html"
+            "/swagger-ui.html",
+            "/",
+            "/css/**",
+            "/js/**",
+            "/images/**"
     };
 }

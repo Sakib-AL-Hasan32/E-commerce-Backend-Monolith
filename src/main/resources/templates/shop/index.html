@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/head :: head('Home')}"></head>
+<body>
+<svg th:replace="~{common/icons :: sprite}"></svg>
+<header th:replace="~{common/header :: header}"></header>
+
+<!--
+    Home page.
+    Products, categories and banners are demo content for now.
+    Demo photos are loaded from Unsplash (free licence) until products have their own images.
+-->
+<main>
+
+    <!-- ===================== Hero: departments + slider ===================== -->
+    <section class="section section--hero">
+        <div class="container hero">
+
+            <aside class="hero__depts" data-reveal="left">
+                <h3 class="hero__depts-title">
+                    <svg class="icon icon--sm"><use href="#icon-grid"></use></svg>
+                    Departments
+                </h3>
+                <ul th:replace="~{common/departments :: list}"></ul>
+            </aside>
+
+            <div class="slider" data-slider data-reveal="up">
+                <div class="slider__track">
+
+                    <article class="slide is-active">
+                        <img class="slide__img"
+                             src="https://images.unsplash.com/photo-1758874385203-08daf7283076?auto=format&fit=crop&w=1400&q=80"
+                             alt="Woman enjoying music with headphones">
+                        <div class="slide__content">
+                            <span class="chip chip--yellow">Weekend Discount</span>
+                            <h1>Enhance Your <br><strong>Entertainment</strong></h1>
+                            <p>Last call for up to <span class="highlight">20% off</span> on headphones and speakers.</p>
+                            <a href="#" class="btn btn--primary btn--shine">
+                                Shop Now
+                                <svg class="icon icon--sm"><use href="#icon-arrow-right"></use></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="slide">
+                        <img class="slide__img"
+                             src="https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?auto=format&fit=crop&w=1400&q=80"
+                             alt="Woman in a stylish outfit next to a pink wall">
+                        <div class="slide__content">
+                            <span class="chip chip--rose">New Season</span>
+                            <h1>Stylish <br><strong>Summer Collection</strong></h1>
+                            <p>Exclusive offer <span class="highlight">30% off</span> on women's fashion this week.</p>
+                            <a href="#" class="btn btn--primary btn--shine">
+                                Explore Fashion
+                                <svg class="icon icon--sm"><use href="#icon-arrow-right"></use></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="slide">
+                        <img class="slide__img"
+                             src="https://images.unsplash.com/photo-1605774337664-7a846e9cdf17?auto=format&fit=crop&w=1400&q=80"
+                             alt="Cozy living room with a grey sofa">
+                        <div class="slide__content">
+                            <span class="chip chip--green">Home Makeover</span>
+                            <h1>Make Your Home <br><strong>Warm &amp; Cozy</strong></h1>
+                            <p>Furniture and decor starting from <span class="highlight">৳1,500</span>.</p>
+                            <a href="#" class="btn btn--primary btn--shine">
+                                Shop Home
+                                <svg class="icon icon--sm"><use href="#icon-arrow-right"></use></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+
+                <button class="slider__arrow slider__arrow--prev" type="button" aria-label="Previous slide" data-slider-prev>
+                    <svg class="icon icon--sm"><use href="#icon-chevron-left"></use></svg>
+                </button>
+                <button class="slider__arrow slider__arrow--next" type="button" aria-label="Next slide" data-slider-next>
+                    <svg class="icon icon--sm"><use href="#icon-chevron-right"></use></svg>
+                </button>
+                <div class="slider__dots" data-slider-dots></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== Brand marquee ===================== -->
+    <section class="brands" aria-label="Brands">
+        <div class="brands__track">
+            <ul class="brands__list">
+                <li>NOVA</li><li>Lumen</li><li>ARCWAVE</li><li>kinetic</li><li>Orbit</li><li>VERTEX</li><li>Pulse</li><li>halo</li>
+            </ul>
+            <ul class="brands__list" aria-hidden="true">
+                <li>NOVA</li><li>Lumen</li><li>ARCWAVE</li><li>kinetic</li><li>Orbit</li><li>VERTEX</li><li>Pulse</li><li>halo</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===================== Features ===================== -->
+    <section class="section section--tight">
+        <div class="container">
+            <ul class="features" data-reveal-group>
+                <li class="feature" data-reveal="up">
+                    <span class="feature__icon"><svg class="icon"><use href="#icon-truck"></use></svg></span>
+                    <div><h4>Free Delivery</h4><p>On orders over ৳2,000</p></div>
+                </li>
+                <li class="feature" data-reveal="up">
+                    <span class="feature__icon"><svg class="icon"><use href="#icon-shield"></use></svg></span>
+                    <div><h4>Secure Payment</h4><p>100% protected checkout</p></div>
+                </li>
+                <li class="feature" data-reveal="up">
+                    <span class="feature__icon"><svg class="icon"><use href="#icon-return"></use></svg></span>
+                    <div><h4>Easy Returns</h4><p>7-day return policy</p></div>
+                </li>
+                <li class="feature" data-reveal="up">
+                    <span class="feature__icon"><svg class="icon"><use href="#icon-headset"></use></svg></span>
+                    <div><h4>24/7 Support</h4><p>Friendly help, any time</p></div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===================== Shop by category (pill cards) ===================== -->
+    <section class="section">
+        <div class="container">
+            <div class="section-head section-head--center" data-reveal="up">
+                <span class="eyebrow">Browse</span>
+                <h2>Shop by Category</h2>
+                <span class="section-head__line"></span>
+            </div>
+
+            <ul class="cat-pills" data-reveal-group>
+                <li data-reveal="up"><a href="#" class="cat-pill cat-pill--blue">
+                    <span class="cat-pill__text"><strong>Electronics</strong><small>240+ items</small></span>
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80" alt="Headphones">
+                </a></li>
+                <li data-reveal="up"><a href="#" class="cat-pill cat-pill--rose">
+                    <span class="cat-pill__text"><strong>Fashion</strong><small>520+ items</small></span>
+                    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=300&q=80" alt="Woman with sunglasses">
+                </a></li>
+                <li data-reveal="up"><a href="#" class="cat-pill cat-pill--green">
+                    <span class="cat-pill__text"><strong>Home &amp; Living</strong><small>180+ items</small></span>
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=300&q=80" alt="Green sofa">
+                </a></li>
+                <li data-reveal="up"><a href="#" class="cat-pill cat-pill--amber">
+                    <span class="cat-pill__text"><strong>Beauty</strong><small>310+ items</small></span>
+                    <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=300&q=80" alt="Skincare bottle">
+                </a></li>
+                <li data-reveal="up"><a href="#" class="cat-pill cat-pill--teal">
+                    <span class="cat-pill__text"><strong>Sports</strong><small>150+ items</small></span>
+                    <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=300&q=80" alt="Football on grass">
+                </a></li>
+                <li data-reveal="up"><a href="#" class="cat-pill cat-pill--purple">
+                    <span class="cat-pill__text"><strong>Books</strong><small>900+ items</small></span>
+                    <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=300&q=80" alt="Books">
+                </a></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===================== Collections (bento grid) ===================== -->
+    <section class="section section--flush-top">
+        <div class="container">
+            <div class="section-head" data-reveal="up">
+                <div>
+                    <span class="eyebrow">Collections</span>
+                    <h2>Curated For You</h2>
+                </div>
+                <a href="#" class="link-arrow">Browse all <svg class="icon icon--sm"><use href="#icon-arrow-right"></use></svg></a>
+            </div>
+
+            <div class="bento" data-reveal-group>
+                <a href="#" class="bento__card bento__card--big" data-reveal="up">
+                    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1200&q=80"
+                         alt="Summer outfit collection">
+                    <div class="bento__content">
+                        <h3>Color of <br>Summer Outfit</h3>
+                        <p>100+ collections for your outfit inspiration this summer.</p>
+                        <span class="btn btn--dark btn--sm">View Collection</span>
+                    </div>
+                </a>
+                <a href="#" class="bento__card" data-reveal="up">
+                    <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80"
+                         alt="Pastel sneakers">
+                    <div class="bento__content bento__content--bottom">
+                        <h3>Step Into <br>Comfort</h3>
+                    </div>
+                    <span class="bento__arrow"><svg class="icon icon--sm"><use href="#icon-arrow-up-right"></use></svg></span>
+                </a>
+                <a href="#" class="bento__card" data-reveal="up">
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80"
+                         alt="Laptop on a table">
+                    <div class="bento__content bento__content--bottom">
+                        <h3>Work From <br>Anywhere</h3>
+                    </div>
+                    <span class="bento__arrow"><svg class="icon icon--sm"><use href="#icon-arrow-up-right"></use></svg></span>
+                </a>
+                <a href="#" class="bento__card bento__card--wide" data-reveal="up">
+                    <img src="https://images.unsplash.com/photo-1512212621149-107ffe572d2f?auto=format&fit=crop&w=1200&q=80"
+                         alt="Beige leather sofa">
+                    <div class="bento__content bento__content--bottom">
+                        <h3>Living Room Picks</h3>
+                        <p>Comfortable sofas and chairs for every home.</p>
+                    </div>
+                    <span class="bento__arrow"><svg class="icon icon--sm"><use href="#icon-arrow-up-right"></use></svg></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== Trending products (filterable) ===================== -->
+    <section class="section section--muted">
+        <div class="container">
+            <div class="section-head section-head--wrap" data-reveal="up">
+                <div>
+                    <span class="eyebrow">Best Sellers</span>
+                    <h2>Trending Products</h2>
+                </div>
+                <div class="filter-pills" role="tablist" data-filter-group>
+                    <button class="filter-pill is-active" type="button" data-filter="all">All</button>
+                    <button class="filter-pill" type="button" data-filter="electronics">Electronics</button>
+                    <button class="filter-pill" type="button" data-filter="fashion">Fashion</button>
+                    <button class="filter-pill" type="button" data-filter="home">Home</button>
+                    <button class="filter-pill" type="button" data-filter="beauty">Beauty</button>
+                    <button class="filter-pill" type="button" data-filter="sports">Sports</button>
+                    <button class="filter-pill" type="button" data-filter="books">Books</button>
+                </div>
+            </div>
+
+            <div class="product-grid" data-filter-items data-reveal-group>
+
+                <article class="product-card" data-category="electronics" data-reveal="up">
+                    <div class="product-card__media">
+                        <span class="tag tag--sale">-20%</span>
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="Wireless headphones">
+                        <div class="product-card__actions">
+                            <button type="button" class="round-btn" aria-label="Add to wishlist" data-wish>
+                                <svg class="icon icon--sm"><use href="#icon-heart"></use></svg>
+                            </button>
+                            <button type="button" class="round-btn" aria-label="Quick view">
+                                <svg class="icon icon--sm"><use href="#icon-eye"></use></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-card__body">
+                        <span class="product-card__cat">Electronics</span>
+                        <h3 class="product-card__title"><a href="#">Wireless Bluetooth Over-Ear Headphones</a></h3>
+                        <div class="rating" aria-label="Rated 4 out of 5">
+                            <svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs"><use href="#icon-star"></use></svg>
+                            <span>(128)</span>
+                        </div>
+                        <div class="product-card__foot">
+                            <div class="price"><span class="price__now">৳2,400</span><span class="price__old">৳3,000</span></div>
+                            <button class="cart-btn" type="button" data-add-to-cart data-price="2400" aria-label="Add to cart">
+                                <svg class="icon icon--sm"><use href="#icon-cart"></use></svg><span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="fashion" data-reveal="up">
+                    <div class="product-card__media">
+                        <span class="tag tag--new">New</span>
+                        <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80" alt="White button-up shirt">
+                        <div class="product-card__actions">
+                            <button type="button" class="round-btn" aria-label="Add to wishlist" data-wish>
+                                <svg class="icon icon--sm"><use href="#icon-heart"></use></svg>
+                            </button>
+                            <button type="button" class="round-btn" aria-label="Quick view">
+                                <svg class="icon icon--sm"><use href="#icon-eye"></use></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-card__body">
+                        <span class="product-card__cat">Fashion</span>
+                        <h3 class="product-card__title"><a href="#">Men's Classic Cotton Shirt</a></h3>
+                        <div class="rating" aria-label="Rated 5 out of 5">
+                            <svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg>
+                            <span>(64)</span>
+                        </div>
+                        <div class="product-card__foot">
+                            <div class="price"><span class="price__now">৳1,250</span></div>
+                            <button class="cart-btn" type="button" data-add-to-cart data-price="1250" aria-label="Add to cart">
+                                <svg class="icon icon--sm"><use href="#icon-cart"></use></svg><span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="home" data-reveal="up">
+                    <div class="product-card__media">
+                        <span class="tag tag--sale">-15%</span>
+                        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80" alt="Green fabric sofa">
+                        <div class="product-card__actions">
+                            <button type="button" class="round-btn" aria-label="Add to wishlist" data-wish>
+                                <svg class="icon icon--sm"><use href="#icon-heart"></use></svg>
+                            </button>
+                            <button type="button" class="round-btn" aria-label="Quick view">
+                                <svg class="icon icon--sm"><use href="#icon-eye"></use></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-card__body">
+                        <span class="product-card__cat">Home &amp; Living</span>
+                        <h3 class="product-card__title"><a href="#">Velvet Green 3-Seater Sofa</a></h3>
+                        <div class="rating" aria-label="Rated 4 out of 5">
+                            <svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs"><use href="#icon-star"></use></svg>
+                            <span>(32)</span>
+                        </div>
+                        <div class="product-card__foot">
+                            <div class="price"><span class="price__now">৳32,500</span><span class="price__old">৳38,000</span></div>
+                            <button class="cart-btn" type="button" data-add-to-cart data-price="32500" aria-label="Add to cart">
+                                <svg class="icon icon--sm"><use href="#icon-cart"></use></svg><span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="beauty" data-reveal="up">
+                    <div class="product-card__media">
+                        <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=80" alt="Face serum bottle">
+                        <div class="product-card__actions">
+                            <button type="button" class="round-btn" aria-label="Add to wishlist" data-wish>
+                                <svg class="icon icon--sm"><use href="#icon-heart"></use></svg>
+                            </button>
+                            <button type="button" class="round-btn" aria-label="Quick view">
+                                <svg class="icon icon--sm"><use href="#icon-eye"></use></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-card__body">
+                        <span class="product-card__cat">Beauty</span>
+                        <h3 class="product-card__title"><a href="#">Vitamin C Brightening Face Serum</a></h3>
+                        <div class="rating" aria-label="Rated 4 out of 5">
+                            <svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs"><use href="#icon-star"></use></svg>
+                            <span>(87)</span>
+                        </div>
+                        <div class="product-card__foot">
+                            <div class="price"><span class="price__now">৳1,150</span></div>
+                            <button class="cart-btn" type="button" data-add-to-cart data-price="1150" aria-label="Add to cart">
+                                <svg class="icon icon--sm"><use href="#icon-cart"></use></svg><span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="sports" data-reveal="up">
+                    <div class="product-card__media">
+                        <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=600&q=80" alt="Football">
+                        <div class="product-card__actions">
+                            <button type="button" class="round-btn" aria-label="Add to wishlist" data-wish>
+                                <svg class="icon icon--sm"><use href="#icon-heart"></use></svg>
+                            </button>
+                            <button type="button" class="round-btn" aria-label="Quick view">
+                                <svg class="icon icon--sm"><use href="#icon-eye"></use></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-card__body">
+                        <span class="product-card__cat">Sports</span>
+                        <h3 class="product-card__title"><a href="#">Professional Match Football, Size 5</a></h3>
+                        <div class="rating" aria-label="Rated 5 out of 5">
+                            <svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg>
+                            <span>(210)</span>
+                        </div>
+                        <div class="product-card__foot">
+                            <div class="price"><span class="price__now">৳950</span></div>
+                            <button class="cart-btn" type="button" data-add-to-cart data-price="950" aria-label="Add to cart">
+                                <svg class="icon icon--sm"><use href="#icon-cart"></use></svg><span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="books" data-reveal="up">
+                    <div class="product-card__media">
+                        <span class="tag tag--new">New</span>
+                        <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=80" alt="Books">
+                        <div class="product-card__actions">
+                            <button type="button" class="round-btn" aria-label="Add to wishlist" data-wish>
+                                <svg class="icon icon--sm"><use href="#icon-heart"></use></svg>
+                            </button>
+                            <button type="button" class="round-btn" aria-label="Quick view">
+                                <svg class="icon icon--sm"><use href="#icon-eye"></use></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-card__body">
+                        <span class="product-card__cat">Books</span>
+                        <h3 class="product-card__title"><a href="#">Bestseller Novel Collection (Set of 5)</a></h3>
+                        <div class="rating" aria-label="Rated 5 out of 5">
+                            <svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg>
+                            <span>(45)</span>
+                        </div>
+                        <div class="product-card__foot">
+                            <div class="price"><span class="price__now">৳2,200</span></div>
+                            <button class="cart-btn" type="button" data-add-to-cart data-price="2200" aria-label="Add to cart">
+                                <svg class="icon icon--sm"><use href="#icon-cart"></use></svg><span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="electronics" data-reveal="up">
+                    <div class="product-card__media">
+                        <span class="tag tag--sale">-10%</span>
+                        <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=600&q=80" alt="Smartwatch">
+                        <div class="product-card__actions">
+                            <button type="button" class="round-btn" aria-label="Add to wishlist" data-wish>
+                                <svg class="icon icon--sm"><use href="#icon-heart"></use></svg>
+                            </button>
+                            <button type="button" class="round-btn" aria-label="Quick view">
+                                <svg class="icon icon--sm"><use href="#icon-eye"></use></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-card__body">
+                        <span class="product-card__cat">Electronics</span>
+                        <h3 class="product-card__title"><a href="#">Smart Watch with Heart Rate Monitor</a></h3>
+                        <div class="rating" aria-label="Rated 4 out of 5">
+                            <svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs"><use href="#icon-star"></use></svg>
+                            <span>(156)</span>
+                        </div>
+                        <div class="product-card__foot">
+                            <div class="price"><span class="price__now">৳4,500</span><span class="price__old">৳5,000</span></div>
+                            <button class="cart-btn" type="button" data-add-to-cart data-price="4500" aria-label="Add to cart">
+                                <svg class="icon icon--sm"><use href="#icon-cart"></use></svg><span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="fashion" data-reveal="up">
+                    <div class="product-card__media">
+                        <img src="https://images.unsplash.com/photo-1611312449408-fcece27cdbb7?auto=format&fit=crop&w=600&q=80" alt="Blue denim jacket">
+                        <div class="product-card__actions">
+                            <button type="button" class="round-btn" aria-label="Add to wishlist" data-wish>
+                                <svg class="icon icon--sm"><use href="#icon-heart"></use></svg>
+                            </button>
+                            <button type="button" class="round-btn" aria-label="Quick view">
+                                <svg class="icon icon--sm"><use href="#icon-eye"></use></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-card__body">
+                        <span class="product-card__cat">Fashion</span>
+                        <h3 class="product-card__title"><a href="#">Classic Blue Denim Jacket</a></h3>
+                        <div class="rating" aria-label="Rated 4 out of 5">
+                            <svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs is-on"><use href="#icon-star"></use></svg><svg class="icon icon--xs"><use href="#icon-star"></use></svg>
+                            <span>(73)</span>
+                        </div>
+                        <div class="product-card__foot">
+                            <div class="price"><span class="price__now">৳2,950</span></div>
+                            <button class="cart-btn" type="button" data-add-to-cart data-price="2950" aria-label="Add to cart">
+                                <svg class="icon icon--sm"><use href="#icon-cart"></use></svg><span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== Deal of the day (countdown) ===================== -->
+    <section class="section">
+        <div class="container">
+            <div class="deal" data-reveal="up">
+                <div class="deal__content">
+                    <span class="chip chip--yellow">
+                        <svg class="icon icon--xs"><use href="#icon-bolt"></use></svg>
+                        Deal of the Day
+                    </span>
+                    <h2>Smart Watch Series X</h2>
+                    <p>Heart rate, sleep tracking and 7-day battery. Today only at a special price.</p>
+                    <div class="deal__price">
+                        <span class="price__now">৳3,999</span>
+                        <span class="price__old">৳5,000</span>
+                        <span class="tag tag--sale tag--static">-20%</span>
+                    </div>
+                    <div class="countdown" data-countdown aria-label="Time left for this deal">
+                        <div class="countdown__box"><span data-hours>00</span><small>Hours</small></div>
+                        <div class="countdown__box"><span data-minutes>00</span><small>Minutes</small></div>
+                        <div class="countdown__box"><span data-seconds>00</span><small>Seconds</small></div>
+                    </div>
+                    <a href="#" class="btn btn--yellow btn--shine">
+                        Grab the Deal
+                        <svg class="icon icon--sm"><use href="#icon-arrow-right"></use></svg>
+                    </a>
+                </div>
+                <div class="deal__visual" aria-hidden="true">
+                    <span class="deal__ring"></span>
+                    <span class="deal__blob"></span>
+                    <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=700&q=80" alt="">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== Newsletter ===================== -->
+    <section class="section section--flush-top">
+        <div class="container">
+            <div class="newsletter" data-reveal="up">
+                <span class="newsletter__bubble newsletter__bubble--one"></span>
+                <span class="newsletter__bubble newsletter__bubble--two"></span>
+                <div class="newsletter__text">
+                    <h3>Get <span class="highlight">10% off</span> your first order</h3>
+                    <p>Subscribe for new arrivals, exclusive deals and offers.</p>
+                </div>
+                <form class="newsletter__form" data-newsletter>
+                    <input type="email" name="email" placeholder="Enter your email address" required aria-label="Email address">
+                    <button class="btn btn--primary btn--shine" type="submit">Subscribe</button>
+                </form>
+                <p class="newsletter__note" data-newsletter-note hidden></p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer th:replace="~{common/footer :: footer}"></footer>
+
+<!-- Floating helpers -->
+<button class="to-top" type="button" aria-label="Back to top" data-to-top>
+    <svg class="to-top__ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"></circle></svg>
+    <svg class="icon icon--sm"><use href="#icon-arrow-up"></use></svg>
+</button>
+<div class="toast" role="status" aria-live="polite" data-toast>
+    <span class="toast__icon"><svg class="icon icon--sm"><use href="#icon-check"></use></svg></span>
+    <span data-toast-text></span>
+</div>
+</body>
+</html>

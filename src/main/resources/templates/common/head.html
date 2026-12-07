@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!--
+    Shared <head> for every page.
+    Usage: <head th:replace="~{common/head :: head('Page title')}"></head>
+-->
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' | E-Shop'">E-Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <!-- Marks that JavaScript is on, so scroll animations can start hidden without a flash -->
+    <script>document.documentElement.classList.add("js");</script>
+    <script th:src="@{/js/main.js}" defer></script>
+</head>
+</html>
