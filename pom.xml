@@ -8,8 +8,8 @@
 		<version>4.1.0</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.db_migration</groupId>
-	<artifactId>Inventory-Management-System</artifactId>
+	<groupId>com.e_com_backend</groupId>
+	<artifactId>E-commerce-Backend-Monolith</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name/>
 	<description/>
